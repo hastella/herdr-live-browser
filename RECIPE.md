@@ -9,6 +9,11 @@ click, scroll and type in it; agents drive the same page with
 
 ## What you see
 
+It has no colors of its own: every style below is an SGR code from
+`look.js`, overridable in `<state>/config.json` (`live-browser config`), and
+the defaults use only the terminal's foreground, bold, dim, underline,
+reverse and ANSI red/yellow/green, so the pane follows any Herdr theme.
+
 - **The pane** (a terminal running `browser.js`):
   - Row 1, the bar: `☰ Local` (bold), `◀`, `▶`, `⟳` (bold, two spaces each
     side), a space, the URL filling the room left (or "Local dev servers" on
@@ -16,10 +21,10 @@ click, scroll and type in it; agents drive the same page with
     ` Fit  Web  Mobile  Both `. The current mode is reverse video and bold,
     the others dim.
   - The page, as a Kitty graphics image covering rows 2 to the last but one.
-    Web: a caption row (red, yellow, green dots and "Desktop · 1280px",
-    gray 248) over the page. Mobile and Both draw outlines in box
-    characters (gray 248): the phone's `╭─ iPhone · 390×844 ─╮` with a
-    darker `━━━━━━` home bar in its bottom border; in Both, the desktop as a
+    Web: a caption row (three dots in ANSI red, yellow, green and
+    "Desktop · 1280px") over the page. Mobile and Both draw outlines in box
+    characters (dim): the phone's `╭─ iPhone · 390×844 ─╮` with a
+    bold `━━━━━━` home bar in its bottom border; in Both, the desktop as a
     16:10 window (`╭─ ●●● Desktop · 1280px ─╮`) left of the phone, 2 cells
     apart. The phone takes the width its height allows, at most 42%. Each
     device is centered in the pane's height.
@@ -83,6 +88,17 @@ click, scroll and type in it; agents drive the same page with
   `main.js` (the column view; `exec`, `hc`, `theme`, `appHome`, `checking`),
   `link.js` (`handleLink`), `detect.js` (probes 5173, 5174, 3000, 3001, 4200,
   4321, 5000, 8000, 8080, 8081, 19006 for a `<title>`), `package.json`.
+- `look.js`: the default styles (`button`, `nav`, `url`, `editing`, `mode`,
+  `modeActive`, `status`, `frame`, `label`, `dots`, `homeBar`) and
+  `frames: true`, `colorScheme: "page"`. `browser.js` rereads
+  `config.json` when its mtime changes (every 400ms) and redraws; with
+  `frames: false` the views sit edge to edge, top-aligned; `colorScheme`
+  light/dark goes to `Emulation.setEmulatedMedia`.
+- The list page asks the terminal's colors (`OSC 10;?`, `OSC 11;?`) and uses
+  them, light gray and white when there's no answer. Other OSC replies are
+  dropped, never typed into the page.
+- Under 72 columns the bar is compact: `☰`, `⟳` with one space each side,
+  `Fit Web Mob Both`.
 - `install.ps1`: copies the mod, writes `live-browser.cmd` into
   `%LOCALAPPDATA%\herdr-live-browser\bin`, adds it to the user PATH, runs
   `herdr-app check`.
