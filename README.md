@@ -53,7 +53,7 @@ There is one browser at a time. `open` while it runs sends the URL to it.
 | **Fit** | the page laid out at the pane's width, text at terminal size |
 | **Web** | a 1280px desktop, scaled to fit |
 | **Mobile** | a 390×844 phone (iPhone user agent, touch) |
-| **Both** | desktop and phone side by side |
+| **Both** | a 16:10 desktop window and a phone, framed side by side |
 | Ctrl+R | reload |
 
 Mouse clicks, drags, the wheel and the keyboard go to the page.

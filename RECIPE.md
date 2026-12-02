@@ -16,8 +16,13 @@ click, scroll and type in it; agents drive the same page with
     ` Fit  Web  Mobile  Both `. The current mode is reverse video and bold,
     the others dim.
   - The page, as a Kitty graphics image covering rows 2 to the last but one.
-    Both mode: the desktop view takes the room left of a 1-cell gap, the
-    phone view the right, its width from the phone's aspect ratio.
+    Web: a caption row (red, yellow, green dots and "Desktop · 1280px",
+    gray 248) over the page. Mobile and Both draw outlines in box
+    characters (gray 248): the phone's `╭─ iPhone · 390×844 ─╮` with a
+    darker `━━━━━━` home bar in its bottom border; in Both, the desktop as a
+    16:10 window (`╭─ ●●● Desktop · 1280px ─╮`) left of the phone, 2 cells
+    apart. The phone takes the width its height allows, at most 42%. Each
+    device is centered in the pane's height.
   - Last row, dim: `CDP http://127.0.0.1:9333 · click to focus, scroll, type`,
     or an error after the `·`.
 - **The list page** (`☰ Local`, or `live-browser` with no URL): a `data:`
@@ -55,7 +60,7 @@ click, scroll and type in it; agents drive the same page with
   **Fit**: device scale = cell height / 25, clamped 1 to 3 (`--scale=`
   overrides), CSS size = view pixels / scale. **Web**: 1280 CSS px wide,
   scaled to the view. **Mobile**: 390x844, iPhone user agent, touch
-  emulation. **Both**: Web and Mobile, two targets.
+  emulation. **Both**: Web (1280x800 CSS) and Mobile, two targets.
 - **Input:** SGR mouse (`?1000h ?1002h ?1006h`). Row 1 clicks hit the bar's
   regions; elsewhere the cell center maps to the view's CSS px and goes out as
   `Input.dispatchMouseEvent` (press, release, drag as moved with buttons,
@@ -101,6 +106,10 @@ click, scroll and type in it; agents drive the same page with
 - The pixel size reply can arrive before Chrome is up: lay out only once CDP
   is connected.
 - Node 20 needs `--experimental-websocket` for `WebSocket`.
+- Selecting a stack child right after writing the layout file does nothing:
+  Herdr hasn't read the file yet. Wait ~600ms, select, and again ~900ms later.
+- A browser that exits unbinds only the slot showing its own terminal
+  (`--unbind --only=<terminal>`), or it hides a newer browser.
 
 ## Done when
 
