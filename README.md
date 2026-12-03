@@ -52,7 +52,7 @@ There is one browser at a time. `open` while it runs sends the URL to it.
 | --- | --- |
 | **☰ Local** | the dev servers answering on the usual ports (5173, 3000, 8080, …) |
 | **◀ ▶ ⟳** | back, forward, reload |
-| URL | click it or press Ctrl+L, type, Enter. Text that isn't a URL is searched. Click away and back (or Ctrl+L) and what you typed is still there |
+| URL | click it or press Ctrl+L: the address shows selected, so typing replaces it; the arrows, Home, End or a click put the caret where you want to edit. Enter goes; text that isn't a URL is searched. Click away and back and what you typed is still there |
 | **Fit** | the page laid out at the pane's width, text at terminal size |
 | **Web** | a 1280px desktop, scaled to fit |
 | **Mobile** | a 390×844 phone (iPhone user agent, touch) |
