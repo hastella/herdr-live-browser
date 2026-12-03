@@ -59,7 +59,7 @@ There is one browser at a time. `open` while it runs sends the URL to it.
 | **Both** | a 16:10 desktop window and a phone, framed side by side; in a pane taller than it is wide (a column), the desktop over the phone |
 | Ctrl+R | reload |
 
-Mouse clicks, drags, the wheel and the keyboard go to the page. On narrow panes the bar shortens its labels (`☰`, `Mob`) so it never wraps.
+Mouse clicks, drags, the wheel and the keyboard go to the page. Korean (and other IME) input works in the page and the URL bar: jamo are joined into syllables and shown as a composition while you type, and wide characters take two cells. On narrow panes the bar shortens its labels (`☰`, `Mob`) so it never wraps.
 
 ### Look
 
