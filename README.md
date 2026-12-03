@@ -8,6 +8,17 @@ Inspired by [terminal-browser](https://github.com/zenbu-labs/terminal-browser), 
 
 **Just the feature, no theme of its own.** live-browser doesn't ship a layout or a theme and doesn't change yours. It's a pane (or a column, if you want one) that takes on whatever Herdr theme you use, light or dark. The bar and device frames use your terminal's own foreground, dim, bold and ANSI colors, and you can restyle every part (see [Look](#look)). The preview above is Herdr's default layout and theme.
 
+## When to use it
+
+live-browser is for **watching and lightly using** a page next to the agents working on it:
+
+- seeing every change an agent makes land, without leaving Herdr
+- checking a layout as a desktop page and a phone at the same time
+- clicking through a flow, filling a short form, checking a fix
+- watching an agent drive the page (`live-browser action`, or Playwright over CDP) and stepping in
+
+For long sessions in the page, such as logging in to many accounts, long forms, debugging with DevTools, video or heavy animation, use a real Chrome window beside Herdr. Agents can keep driving the same browser over CDP (`http://127.0.0.1:9333`) while you do.
+
 ## Install
 
 Needs Windows, [Herdr](https://herdr.dev), Node.js 20 or later, and Chrome or Edge.
@@ -141,8 +152,14 @@ The browser is also on the Chrome DevTools Protocol at `http://127.0.0.1:9333`, 
 
 ## Limits
 
-- Frames are PNGs over CDP, so the picture is a little softer than a real window, and very fast animation can drop frames.
-- Switching mode reopens the page (form input is lost).
-- Herdr on Windows is the tested terminal. Other terminals need Kitty graphics, SGR mouse and `CSI 14t` / `CSI 18t` replies.
+The page is drawn from frames, not shown in a real window, so anything a browser window does for itself has to be rebuilt here, and some of it isn't:
+
+- **Picture:** frames are PNGs over CDP, so the picture is a little softer than a real window. Very fast animation and video drop frames, and a busy page costs more CPU than a normal tab.
+- **Latency:** a click or a key reaches the page and comes back as a new frame, so it lags a real window slightly.
+- **No browser UI:** no DevTools, tabs, downloads bar, file picker, print dialog, `alert`/`confirm` boxes, password manager or extensions. When you need DevTools, open `chrome://inspect` in your own Chrome, add `localhost:9333` under Configure, and inspect the page from there.
+- **Input:** clicks, drags, the wheel, keys, Korean and other IME input work, and pasting text arrives as typed text. Copying out of the page may not reach the system clipboard, and dragging files in and the browser's own right-click menu don't work.
+- **Mode switch:** switching Fit / Web / Mobile / Both reopens a view, so text typed in the page is lost. Resizing or refocusing the pane doesn't reload it.
+- **One browser at a time,** shared by every Herdr window on the machine.
+- **Terminal:** Herdr on Windows is the tested terminal. Others need Kitty graphics, SGR mouse and `CSI 14t` / `CSI 18t` replies.
 
 See [RECIPE.md](RECIPE.md) for how it's built. MIT license.
